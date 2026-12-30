@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura vs dupeGuru vs Czkawka vs AllDup — duplicate photo finders compared</title>
-<meta name="description" content="An honest comparison of Aura with dupeGuru, Czkawka, AllDup and Duplicate Cleaner Pro for finding duplicate and similar photos and videos. Written by Aura's developer.">
+<title>Aura vs Video Duplicate Finder, dupeGuru, Czkawka and AllDup</title>
+<meta name="description" content="An honest comparison of Aura, Video Duplicate Finder, dupeGuru, Czkawka, AllDup and Duplicate Cleaner Pro for duplicate media.">
+<link rel="canonical" href="https://auradedupe.com/compare.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Aura vs Video Duplicate Finder, dupeGuru, Czkawka and AllDup">
+<meta property="og:description" content="An honest comparison of Aura, Video Duplicate Finder, dupeGuru, Czkawka, AllDup and Duplicate Cleaner Pro for duplicate media.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://auradedupe.com/compare.html">
+<meta property="og:image" content="https://auradedupe.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="Aura duplicate photo and video finder">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { color-scheme: light dark; --accent:#7000ff; --accent2:#9d7bff; --fg:#1a1a1a; --bg:#fff; --muted:#666; --card:#f6f4fb; --line:#e3ddf2; }
   @media (prefers-color-scheme: dark) { :root { --fg:#e6e6e6; --bg:#121212; --muted:#9a9a9a; --card:#1c1826; --line:#2e2840; } }
@@ -46,43 +56,43 @@
   <nav><a href="index.html#download">Download</a><a href="index.html#pro">Pro</a><a href="index.html#faq">FAQ</a><a href="support.html">Support</a></nav>
 </header>
 
-<h1>Aura vs dupeGuru vs Czkawka vs AllDup</h1>
+<h1>Aura vs Video Duplicate Finder, dupeGuru, Czkawka and AllDup</h1>
 <p class="lead">Which duplicate finder should you use for a photo and video library, or a whole drive? A comparison written by Aura's developer, so read it knowing that. Where a free tool is the better choice for you, this page says so.</p>
 
 <div class="card">
   <p><strong>The short version.</strong></p>
-  <p>If you only need exact duplicates, all four tools work and Aura's free tier is as good as any. Pick whichever interface you like.</p>
-  <p>If you need <em>similar</em> photos (resized, re-edited, screenshots, bursts) or similar <em>videos</em>, and you care that nothing is uploaded, Aura Pro is built for exactly that. Czkawka is the best of the free tools for similar images, but it is a power-user tool: no quality ranking, no guided cleanup, no recycle folder with restore, and no way to run it on a server and use it from another machine.</p>
+  <p>If you only need exact duplicates, every tool here except Video Duplicate Finder handles any file type, and Aura's free tier is as good as any. Pick whichever interface you like.</p>
+  <p>If you need <em>similar</em> photos (resized, re-edited, screenshots, bursts) or similar <em>videos</em>, and you care that nothing is uploaded, Aura Pro is built for exactly that. Czkawka is a strong free choice for similar images, but it is a power-user tool: no quality ranking, no guided cleanup, and no recycle folder with restore. Video Duplicate Finder is another free, open-source option with a browser UI for remote or NAS use.</p>
 </div>
 
 <h2>Feature comparison</h2>
-<p class="muted">Checked against each tool's own documentation in September 2026. Tools change; if something below is out of date, <a href="mailto:aura.duplicate.cleaner@gmail.com">tell me</a> and I'll fix it.</p>
+<p class="muted">Most facts below were checked against each tool's own documentation in September 2026. Video Duplicate Finder and Czkawka's phone facts were checked in December 2026. Tools change; if something below is out of date, <a href="mailto:aura.duplicate.cleaner@gmail.com">tell me</a> and I'll fix it.</p>
 <div class="tablewrap">
 <table>
-  <tr><th>Feature</th><th>Aura</th><th>Czkawka</th><th>dupeGuru</th><th>AllDup</th><th>Duplicate Cleaner Pro</th></tr>
-  <tr><td>Exact duplicates, any file type</td><td class="y">Free</td><td class="y">Free</td><td class="y">Free</td><td class="y">Free</td><td>Paid</td></tr>
-  <tr><td>Similar photos (resized, edited, re-encoded)</td><td class="y">Pro</td><td class="y">Yes</td><td class="y">Yes, fuzzy</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-  <tr><td>Similar videos</td><td class="y">Pro</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td></tr>
-  <tr><td>RAW formats (CR2, CR3, NEF, ARW, DNG)</td><td class="y">Yes, embedded previews</td><td class="y">Partial</td><td class="n">Limited</td><td class="n">Limited</td><td class="y">Yes</td></tr>
-  <tr><td>Pick the best copy automatically</td><td class="y">Smart Select, quality ranking</td><td>Rules based</td><td>Rules based</td><td>Rules based</td><td class="y">Selection assistant</td></tr>
-  <tr><td>Refuses to delete the last copy in a group</td><td class="y">Always</td><td>Depends on selection</td><td>Reference folder</td><td>Depends on selection</td><td>Depends on selection</td></tr>
-  <tr><td>Run on a server or NAS box, use from any browser</td><td class="y">Yes, Windows service with tray icon, Linux systemd</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
-  <tr><td>Recycle folder with restore</td><td class="y">14 days, built in</td><td>System trash</td><td>System trash</td><td>System trash</td><td>System trash</td></tr>
-  <tr><td>Network shares and large libraries</td><td class="y">Tested to 38 TB on NFS</td><td class="y">Fast, Rust</td><td>Slow on large sets</td><td>Windows only</td><td>Windows only</td></tr>
-  <tr><td>Open source</td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td></tr>
-  <tr><td>Windows</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-  <tr><td>Linux</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td></tr>
-  <tr><td>macOS</td><td>Planned</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td></tr>
-  <tr><td>Android and iOS</td><td class="y">Yes, same engine</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
-  <tr><td>Uploads your files anywhere</td><td class="y">Never</td><td class="y">Never</td><td class="y">Never</td><td class="y">Never</td><td class="y">Never</td></tr>
-  <tr><td>Price</td><td>Free, Pro $7.99 once</td><td>Free</td><td>Free</td><td>Free, donation</td><td>About $30 to $40</td></tr>
+  <tr><th>Feature</th><th>Aura</th><th>Video Duplicate Finder</th><th>Czkawka</th><th>dupeGuru</th><th>AllDup</th><th>Duplicate Cleaner Pro</th></tr>
+  <tr><td>Exact duplicates, any file type</td><td class="y">Free</td><td>Videos and images only</td><td class="y">Free</td><td class="y">Free</td><td class="y">Free</td><td>Paid</td></tr>
+  <tr><td>Similar photos (resized, edited, re-encoded)</td><td class="y">Pro</td><td class="y">Yes, by similarity</td><td class="y">Yes</td><td class="y">Yes, fuzzy</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+  <tr><td>Similar videos</td><td class="y">Pro</td><td class="y">Yes, by similarity</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td></tr>
+  <tr><td>RAW formats (CR2, CR3, NEF, ARW, DNG)</td><td class="y">Yes, embedded previews</td><td>Not checked</td><td class="y">Partial</td><td class="n">Limited</td><td class="n">Limited</td><td class="y">Yes</td></tr>
+  <tr><td>Pick the best copy automatically</td><td class="y">Smart Select, quality ranking</td><td>Not checked</td><td>Rules based</td><td>Rules based</td><td>Rules based</td><td class="y">Selection assistant</td></tr>
+  <tr><td>Refuses to delete the last copy in a group</td><td class="y">Always</td><td>Not checked</td><td>Depends on selection</td><td>Reference folder</td><td>Depends on selection</td><td>Depends on selection</td></tr>
+  <tr><td>Run on a server or NAS box, use from any browser</td><td class="y">Yes, Windows service with tray icon, Linux systemd</td><td class="y">Yes, web UI, headless CLI and Docker image</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+  <tr><td>Recycle folder with restore</td><td class="y">14 days, built in</td><td>Not checked</td><td>System trash</td><td>System trash</td><td>System trash</td><td>System trash</td></tr>
+  <tr><td>Network shares and large libraries</td><td class="y">Tested to 38 TB on NFS</td><td>Not checked</td><td class="y">Fast, Rust</td><td>Slow on large sets</td><td>Windows only</td><td>Windows only</td></tr>
+  <tr><td>Open source</td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td></tr>
+  <tr><td>Windows</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+  <tr><td>Linux</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td></tr>
+  <tr><td>macOS</td><td>Planned</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td></tr>
+  <tr><td>Android and iOS</td><td class="y">Yes, same engine</td><td class="n">No phone app</td><td>Android only, as a separate APK (Cedinia)</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+  <tr><td>Uploads your files anywhere</td><td class="y">Never</td><td class="y">Never</td><td class="y">Never</td><td class="y">Never</td><td class="y">Never</td><td class="y">Never</td></tr>
+  <tr><td>Price</td><td>Free, Pro $7.99 once</td><td>Free</td><td>Free</td><td>Free</td><td>Free, donation</td><td>About $30 to $40</td></tr>
 </table>
 </div>
 
 <h2>When to pick each one</h2>
 
 <h3>Pick Czkawka if</h3>
-<p>You want open source and you're comfortable doing the judgement yourself. It is fast and it finds similar images and videos. What it doesn't do: rank the copies by quality and pick the keeper for you, guide a non-technical user through a cleanup, keep deleted files restorable for a set period, or run on a server so you can clean the NAS from a laptop. Its similar-video matching is also coarser than Aura's frame fingerprints. If you're happy with a desktop tool and manual selection, it costs nothing and does the job.</p>
+<p>You want open source and you're comfortable doing the judgement yourself. It is fast and it finds similar images and videos. What it doesn't do: rank the copies by quality and pick the keeper for you, guide a non-technical user through a cleanup, keep deleted files restorable for a set period, or provide a browser server mode. Its similar-video matching is also coarser than Aura's frame fingerprints. On Android, Czkawka is available as Cedinia, a separate app installed as an APK from GitHub, not from Google Play; it has no frame-based video matching. There is no iOS app. The old GTK app gets no new releases (12.0 was the last); its successor from the same author is Krokiet. If you're happy with a desktop tool and manual selection, it costs nothing and does the job.</p>
 
 <h3>Pick dupeGuru if</h3>
 <p>You want a simple, well-known open source tool for exact and fuzzy photo matching and your library is small to medium. It has been around a long time and is easy to install. It does not detect similar videos and it slows down on very large collections.</p>
@@ -91,17 +101,20 @@
 <p>You're on Windows only and want a free, mature tool with a lot of options. It is thorough for exact matches. Its similar-image mode is basic and there is no video similarity or Linux version.</p>
 
 <h3>Pick Duplicate Cleaner Pro if</h3>
-<p>You're on Windows, want a polished commercial product, and are happy paying more for a broader feature set including audio and document deduping. It is a good tool. Aura costs a quarter of the price and adds Linux and phones, but has a narrower focus on photos and videos.</p>
+<p>You're on Windows, want a polished commercial product, and are happy paying more for a broader feature set beyond photos and videos. It is a good tool. Aura costs a quarter of the price and adds Linux and phones, but has a narrower focus on photos and videos.</p>
+
+<h3>Pick Video Duplicate Finder if</h3>
+<p>Your library is mostly videos, you need to find partial clips or edited copies, or you want a free Docker/web UI on a NAS. It also has optional AI matching, run locally, for cropped and mirrored copies. It is free and open source, runs on Windows, Linux and macOS, and also offers a headless CLI for remote use. It is the strongest free alternative here for those needs. It has no phone app.</p>
 
 <h3>Pick Aura if</h3>
-<p>Your problem is mostly photos and videos, your library is large or lives on a NAS, you want similar videos as well as similar photos, and you want the tool to choose the best copy for you and refuse to do anything irreversible. It is the only one here that runs as a service on a Windows or Linux box and is used from a browser on any device, and the only one with the same engine on your phone. Everything runs on your own hardware, and Pro is a one-time $7.99.</p>
+<p>Your problem is mostly photos and videos, your library is large or lives on a NAS, you want similar videos as well as similar photos, and you want the tool to choose the best copy for you and refuse to do anything irreversible. Aura offers Windows and Linux server modes, a browser interface, and Android and iOS apps using the same Aura engine. Everything runs on your own hardware, and Pro is a one-time $7.99.</p>
 
 <h2>What Aura does not do</h2>
 <div class="card">
   <p>Being fair means listing the gaps too.</p>
   <p><strong>Not open source.</strong> It is a one-person project funded by one-time purchases. The privacy claim is verifiable another way: run it behind a proxy and watch nothing leave.</p>
   <p><strong>No macOS build yet.</strong> Notarization is planned. Windows and Linux are supported today.</p>
-  <p><strong>Similarity is for photos and videos only.</strong> Exact-duplicate matching works on any file type, so it will find identical documents, music and archives. But it won't tell you that two songs or two PDFs are <em>nearly</em> the same. Duplicate Cleaner Pro does audio similarity; none of the others do.</p>
+  <p><strong>Similarity is for photos and videos only.</strong> Exact-duplicate matching works on any file type, so it will find identical documents, music and archives. For anything other than photos and videos, it finds exact copies only.</p>
   <p><strong>The Windows installer is not yet code-signed</strong>, so SmartScreen shows a warning on first run.</p>
 </div>
 
