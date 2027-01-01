@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Find Duplicate Photos on a NAS (Synology, QNAP, Linux)</title>
+<meta name="description" content="Find and safely remove duplicate photos on a NAS: built-in Synology reports, jdupes over SSH, or a browser-based scan that also spots resized copies.">
+<link rel="canonical" href="https://auradedupe.com/nas-duplicate-photos.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="How to Find Duplicate Photos on a NAS (Synology, QNAP, Linux)">
+<meta property="og:description" content="Find and safely remove duplicate photos on a NAS: built-in Synology reports, jdupes over SSH, or a browser-based scan that also spots resized copies.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://auradedupe.com/nas-duplicate-photos.html">
+<meta property="og:image" content="https://auradedupe.com/nas-results.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { color-scheme: light dark; --accent:#7000ff; --accent2:#9d7bff; --fg:#1a1a1a; --bg:#fff; --muted:#666; --card:#f6f4fb; --line:#e3ddf2; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6e6e6; --bg:#121212; --muted:#9a9a9a; --card:#1c1826; --line:#2e2840; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; color:var(--fg); background:var(--bg); }
+  a { color:var(--accent2); }
+  .wrap { max-width:900px; margin:0 auto; padding:24px 20px 64px; }
+  header { display:flex; align-items:center; gap:12px; padding:8px 0 32px; }
+  header img { width:40px; height:40px; border-radius:10px; }
+  header nav { margin-left:auto; display:flex; gap:18px; font-size:14px; flex-wrap:wrap; }
+  header nav a { color:var(--fg); text-decoration:none; opacity:.8; }
+  @media (max-width:640px) {
+    header { flex-wrap:wrap; padding-bottom:20px; }
+    header nav { flex-basis:100%; margin-left:0; margin-top:10px; gap:6px 16px; }
+  }
+  h1 { font-size:32px; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:22px; margin:40px 0 10px; }
+  h3 { font-size:17px; margin:24px 0 6px; }
+  .lead { color:var(--muted); font-size:17px; margin:0 0 20px; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:14px; min-width:640px; }
+  th, td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top; }
+  th { font-weight:600; background:var(--card); }
+  td:first-child { font-weight:600; }
+  .y { color:var(--accent2); font-weight:600; }
+  .n { color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:14px 0; }
+  .card p { margin:6px 0; }
+  .muted { color:var(--muted); font-size:14px; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:10px; text-decoration:none; font-weight:600; background:linear-gradient(135deg,#5a17c8,#7000ff 55%,#9d7bff); color:#fff; }
+  footer { margin-top:56px; font-size:13px; color:var(--muted); display:flex; gap:18px; flex-wrap:wrap; }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; font-size:13.5px; line-height:1.5; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.93em; }
+  figure { margin:18px 0; } figure img { width:100%; height:auto; border-radius:12px; border:1px solid var(--line); display:block; }
+  figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+  li { margin:5px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="icon.svg" alt=""> <strong>Aura</strong>
+  <nav><a href="index.html#download">Download</a><a href="index.html#pro">Pro</a><a href="index.html#faq">FAQ</a><a href="support.html">Support</a></nav>
+</header>
+
+<h1>How to find duplicate photos on a NAS</h1>
+<p class="lead">Phone backups, old laptops and "just in case" copies tend to end up on the same NAS. Here are three ways to find the duplicates, from a quick report to a full review in your browser. I make Aura, the third one, and I say below when the other two are enough.</p>
+
+<div class="card">
+  <p><strong>Which one do you need?</strong></p>
+  <ul>
+    <li><strong>You have a Synology and just want to know how bad it is:</strong> Storage Analyzer.</li>
+    <li><strong>You're comfortable with SSH and only want identical files:</strong> jdupes.</li>
+    <li><strong>You want to see the photos before you delete, or find resized copies too:</strong> Aura, or another visual tool from <a href="compare.html">this comparison</a>.</li>
+  </ul>
+</div>
+
+<h2>Before you start</h2>
+<ul>
+  <li><strong>Have a backup or a snapshot.</strong> RAID is not a backup: a deleted photo is deleted on every disk.</li>
+  <li><strong>Leave app folders alone.</strong> Immich, Synology Photos and Plex keep their own thumbnails and databases. Scan your photo folders, not the whole volume.</li>
+  <li><strong>Identical and similar are different things.</strong> An identical copy has exactly the same contents, whatever its name. A photo sent through WhatsApp is smaller and re-saved, so tools that compare file contents won't match it with the original.</li>
+</ul>
+
+<h2>Option 1: Synology Storage Analyzer</h2>
+<p>Install <strong>Storage Analyzer</strong> from Package Center and create a report that includes duplicate files. It runs on the NAS itself and costs nothing. It is a report, though: you get a list of files, and comparing and deleting them is up to you.</p>
+
+<h2>Option 2: jdupes over SSH</h2>
+<p>jdupes is a free command-line tool that finds identical files. Many Linux distributions have a package for it, and QNAP users can install it as an add-on. Start with a command that only lists what it finds:</p>
+<pre><code>jdupes -r -S /path/to/Photos</code></pre>
+<p><code>-r</code> includes subfolders and <code>-S</code> shows file sizes. Nothing is deleted. jdupes can also delete, but there is no preview and no undo, so read its manual before you add any option.</p>
+
+<h2>Option 3: Scan the NAS and review in your browser</h2>
+<p>Aura can run as a small server on a Windows or Linux computer that can reach the NAS, such as a mini PC or a home server. You then open it from any browser in the house. It does <strong>not</strong> install on Synology or QNAP directly.</p>
+<p>Finding and deleting identical copies is free. Resized and re-saved copies are part of Pro, a one-time purchase.</p>
+
+<h3>1. Connect the photo folder</h3>
+<p><strong>On Windows,</strong> use the network path, such as <code>\\nas\photo</code>.</p>
+<p><strong>On Linux,</strong> create a user for Aura and mount the share. This is the SMB version, as a line in <code>/etc/fstab</code>:</p>
+<pre><code>sudo apt install cifs-utils
+sudo useradd --system --create-home --home-dir /var/lib/aura aura
+sudo mkdir -p /mnt/nas
+
+# /etc/fstab
+//nas/photo  /mnt/nas  cifs  credentials=/etc/nas-credentials,uid=aura,gid=aura,ro,_netdev  0  0</code></pre>
+<p>Put <code>username=</code> and <code>password=</code> on separate lines in <code>/etc/nas-credentials</code>, make it readable only by root (<code>sudo chmod 600 /etc/nas-credentials</code>), then run <code>sudo mount /mnt/nas</code>.</p>
+<p>The <code>ro</code> makes the share read-only, so nothing can be deleted while you look around. Change it to <code>rw</code> and mount it again when you're ready to clean up.</p>
+
+<h3>2. Install Aura in server mode</h3>
+<p><strong>On Windows,</strong> run the <a href="index.html#download">installer</a>, choose the headless server option and set a password.</p>
+<p><strong>On Ubuntu,</strong> download the <code>.deb</code> file, then install it and set a password:</p>
+<pre><code>sudo apt install ./Aura_*_amd64.deb
+sudo -u aura AURA_DATA_DIR=/var/lib/aura aura-desktop --setup</code></pre>
+<p>To start it with the computer, save this as <code>/etc/systemd/system/aura.service</code>:</p>
+<pre><code>[Unit]
+Description=Aura duplicate finder
+After=network-online.target remote-fs.target
+Wants=network-online.target
+
+[Service]
+User=aura
+Environment=AURA_DATA_DIR=/var/lib/aura
+WorkingDirectory=/var/lib/aura
+ExecStart=/usr/bin/aura-desktop --server --port 8443
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<pre><code>sudo systemctl daemon-reload
+sudo systemctl enable --now aura</code></pre>
+
+<h3>3. Scan</h3>
+<p>Open <code>https://your-server:8443</code> in a browser. It warns you about the certificate, because Aura makes its own; that is expected on your home network. Sign in, enter the folder and press <strong>Start Scan</strong>.</p>
+<figure><img src="nas-scan.jpg" width="1280" height="567" alt="Aura's scan page in a browser with the folder /mnt/nas/Photos entered"><figcaption>Aura 0.4.100 running on Ubuntu, opened from another browser.</figcaption></figure>
+<p>The first scan of a big library takes time, because the files have to be read over the network. Later scans reuse what Aura already knows about files that haven't changed.</p>
+
+<h3>4. Review and delete</h3>
+<figure><img src="nas-results.jpg" width="1280" height="747" loading="lazy" alt="Two identical waterfall photos side by side in Aura, one marked Keep and the other selected for deletion"><figcaption>The same photo in two folders. One is marked Keep, the other is selected.</figcaption></figure>
+<p><strong>Select Duplicates</strong> selects every copy in a group except the one marked <strong>Keep</strong>. When copies are identical, check that the one being kept is in the folder you want. If it isn't, tick the other one instead. Start with a few groups, and look at the folder afterwards.</p>
+
+<h3>5. Know where deleted files go</h3>
+<p>With the standard settings, Aura moves files instead of erasing them. On Linux, where they end up depends on the share:</p>
+<ul>
+  <li><strong>Usually</strong> they go to a hidden folder at the top of the share called <code>.Trash-</code> and a number. They don't show up in Aura and they stay there until you remove them. To restore a photo, move it back from <code>files</code> inside that folder.</li>
+  <li><strong>If Aura can't create that folder,</strong> they go to its own <strong>Recently Deleted</strong>, under <strong>Settings → File Recovery</strong>. You can restore them there for 14 days.</li>
+</ul>
+<p>In both cases the space on the NAS is only freed once the files are really gone, so check the result first and then empty the folder.</p>
+
+<h2>Common questions</h2>
+<h3>Why didn't it find two photos that look the same?</h3>
+<p>They are probably not identical. Messaging apps and photo editors save a new, often smaller file. You need a tool that compares what the picture looks like. In Aura that is the <strong>Similar</strong> tab.</p>
+<h3>Can I scan from my laptop over Wi-Fi?</h3>
+<p>Yes, but every file has to be read over the network. A computer connected to the NAS by cable is a better place to run a large scan.</p>
+<h3>Does anything get uploaded?</h3>
+<p>Not by Aura. The scan runs on your own computer, and the browser talks only to that computer. Don't open port 8443 to the internet.</p>
+
+<div class="card">
+  <p><strong>Try it on one folder first.</strong> Finding and deleting identical photos is free, with no account.</p>
+  <p><a class="btn" href="index.html#download">Download Aura</a></p>
+</div>
+<p class="muted">Written by Jøran Igland, who makes Aura. Installing, setting the password, scanning, deleting and restoring were tested with Aura 0.4.100 on Ubuntu 24.04 in January 2027. Found a mistake? <a href="mailto:aura.duplicate.cleaner@gmail.com">Tell me</a>.</p>
+
+<footer>
+  <span>© 2026 Jøran Igland, Norway</span>
+  <a href="index.html">Home</a>
+  <a href="compare.html">Compare</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+  <a href="support.html">Support</a>
+</footer>
+</div>
+</body>
+</html>

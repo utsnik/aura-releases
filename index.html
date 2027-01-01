@@ -101,7 +101,7 @@
   <p>Your photos probably live on a NAS or a home server, not on the laptop you're sitting at. Aura can run <em>there</em>, headless, and you use it from a browser on any device in the house. The same build, no separate product.</p>
   <div class="grid">
     <div class="card"><h3>Windows</h3><p>Pick "Headless server" in the installer, set a password, done. Aura starts with Windows, sits in the tray, and serves the app at https://localhost:8443. Right-click the tray icon to open it or stop it.</p></div>
-    <div class="card"><h3>Linux</h3><p>Run <code>aura-desktop --setup</code> once to set a password, then <code>aura-desktop --server</code>. A systemd unit is included so it survives reboots. Works on any box that can see the share.</p></div>
+    <div class="card"><h3>Linux</h3><p>Run <code>aura-desktop --setup</code> once to set a password, then <code>aura-desktop --server</code>. The <a href="nas-duplicate-photos.html">NAS guide</a> shows how to start it with the computer. Works on any box that can see the share.</p></div>
   </div>
   <p class="note">Scanning stays local to the server. Other devices see only the web interface, protected by your password over HTTPS. Nothing is exposed to the internet unless you forward the port yourself.</p>
 </section>
@@ -147,6 +147,7 @@
   <a href="terms.html">Terms</a>
   <a href="support.html">Support</a>
   <a href="compare.html">Compare</a>
+  <a href="nas-duplicate-photos.html">NAS guide</a>
   <a href="https://play.google.com/store/apps/details?id=com.utsnik.aura">Google Play</a>
   <a href="https://apps.apple.com/app/id6791513598">App Store</a>
   <a href="https://github.com/utsnik/aura-releases/releases">Releases</a>
