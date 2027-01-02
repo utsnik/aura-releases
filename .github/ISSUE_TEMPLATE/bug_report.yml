@@ -1,0 +1,53 @@
+name: Report a problem
+description: Something in Aura doesn't work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make Aura better!
+
+        **Everything you write here is public.** Please leave out your license key, email address and private file or folder names, and cover them up in screenshots. For anything private, or questions about a purchase, email aura.duplicate.cleaner@gmail.com instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Tell us what you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Where do you use Aura?
+      options:
+        - Windows
+        - Linux (.deb)
+        - Linux (AppImage)
+        - Android
+        - iPhone or iPad
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Aura version
+      description: Not sure? Write "don't know".
+      placeholder: "0.4.100"
+    validations:
+      required: true
+  - type: dropdown
+    id: files
+    attributes:
+      label: Were any files lost or deleted by mistake?
+      description: If so, don't empty your Recycle Bin or Trash. The files may still be there.
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: For example error messages, a screenshot, roughly how many files you scanned, or whether they are on a network drive.

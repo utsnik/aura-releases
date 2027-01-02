@@ -1,0 +1,24 @@
+name: Suggest an improvement
+description: An idea that would make Aura more useful to you
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Everything you write here is public, so please leave out personal details.
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like Aura to do?
+      description: Tell us what you are trying to get done, and how you do it today.
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Where do you use Aura?
+      multiple: true
+      options:
+        - Windows
+        - Linux
+        - Android
+        - iPhone or iPad
